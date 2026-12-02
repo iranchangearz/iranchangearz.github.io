@@ -174,6 +174,52 @@ html[dir=rtl] .ica-home .ica-service-tail:after{content:'‹'}
 .ica-service-icon svg,.market-symbol svg,.trade-icon svg,.com-icon svg,.sec-icon svg,.sup-icon svg{stroke-width:1.55}
 .ica-service-icon,.market-symbol{background-image:radial-gradient(ellipse at 28% 18%,#e5bf6519,transparent 76%);border-color:#9a773d80}
 .ica-home-actions svg,.ica-home-band svg{stroke-width:1.65}
+
+/* ICA v19 - restrained gold motion; no layout or content changes */
+@keyframes ica19-arrive {
+  from { transform:translateY(5px); opacity:.86; }
+  to { transform:translateY(0); opacity:1; }
+}
+@keyframes ica19-ring {
+  0% { opacity:.35; transform:scale(.96); }
+  55% { opacity:.85; transform:scale(1.025); }
+  100% { opacity:1; transform:scale(1); }
+}
+@keyframes ica19-gold {
+  0%,100% { box-shadow:0 5px 18px #c89c4926; }
+  50% { box-shadow:0 5px 26px #e5bf654d; }
+}
+@keyframes ica19-accent {
+  from { transform:scaleX(.35); opacity:.4; }
+  to { transform:scaleX(1); opacity:1; }
+}
+@media (prefers-reduced-motion:no-preference) {
+ .ica-home .ica-emblem:before,.ica-home .ica-emblem:after { animation:ica19-ring 1050ms ease-out both; }
+ .ica-home .ica-home-hero .ica-home-kicker,
+ .ica-home .ica-home-hero .ica-home-title { animation:ica19-arrive 460ms ease-out both; }
+ .ica-home .ica-home-hero .ica-home-title { animation-delay:50ms; }
+ .ica-home .ica-home-hero .ica-home-primary { animation:ica19-gold 1400ms ease-in-out 1; }
+ .ica19-inview { animation:ica19-arrive 360ms ease-out; }
+ .ica-home .ica-home-heading.ica19-inview:after { transform-origin:left; animation:ica19-accent 420ms ease-out; }
+ html[dir=rtl] .ica-home .ica-home-heading.ica19-inview:after { transform-origin:right; }
+ .ica-home .ica-service,.ica-home .ica-start-card,.market-card,
+ .ica-home-primary,.ica-home-secondary { transition:border-color 160ms ease, background-color 160ms ease, box-shadow 180ms ease, transform 150ms ease; }
+ .ica-home .ica-service:active,.ica-home .ica-start-card:active,.market-card:active,
+ .ica-home-primary:active,.ica-home-secondary:active { transform:scale(.987); }
+ .ica19-inview:focus-within,.ica19-inview:active { animation:none; }
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
+ .ica-service:hover,.ica-start-card:hover,.market-card:hover { transform:translateY(-2px); box-shadow:0 6px 20px #b8944a1c; }
+ .ica-home-primary:hover { box-shadow:0 5px 22px #e5bf6540; }
+ .ica-home-secondary:hover { border-color:#d6ad59; }
+}
+@media (prefers-reduced-motion:reduce) {
+ .ica19-inview,.ica-home .ica-emblem:before,.ica-home .ica-emblem:after,
+ .ica-home .ica-home-hero .ica-home-kicker,.ica-home .ica-home-hero .ica-home-title,
+ .ica-home .ica-home-hero .ica-home-primary { animation:none!important; }
+ .ica-home .ica-service,.ica-home .ica-start-card,.market-card,
+ .ica-home-primary,.ica-home-secondary { transition:none; transform:none; }
+}
 </style></head><body><header class="ica-header"><a class="ica-brand" href="#home"><span class="ica-brand-mark"><span aria-hidden="true">ICA</span><img src="logo.png" alt="" width="48" height="48" onerror="this.hidden=true"></span><span><b>ICA · IRAN CHANGE</b><small id="ica-brand-sub"></small></span></a><div class="ica-tools"><button data-lang="0" lang="fa">فارسی</button><button data-lang="1" lang="en">EN</button><button data-lang="2" lang="de">DE</button><button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h12M4 18h16"/><circle cx="20" cy="12" r="1.1" fill="currentColor" stroke="none"/></svg></button></div><nav id="nav" hidden></nav></header><main id="main"></main><footer class="ica-footer"><b>IRAN CHANGE · ICA</b><br><span id="motto"></span><div class="ica-footer-links" id="ica-footer-links"></div></footer><script>
 const pages=[{"id": "markets", "icon": "🌐", "t": ["بازارهای ارزی", "Currency markets", "Devisenmärkte"], "content": [["یورو", "Euro", "Euro", "https://t.me/IranChangeEuro"], ["دلار آمریکا", "US dollar", "US-Dollar", "https://t.me/IranChangeDolar"], ["سایر ارزها", "Other currencies", "Andere Währungen", "https://t.me/IranChangeGlobal"]]}, {"id": "fees", "icon": "🧮", "t": ["ماشین‌حساب کارمزد", "Fee calculator", "Gebührenrechner"], "content": []}, {"id": "trade", "icon": "🤝", "t": ["راهنمای معاملات", "Trading guide", "Handelsleitfaden"], "content": [["ورود به ربات رسمی", "Open the official bot", "Offiziellen Bot öffnen"], ["ثبت آگهی خرید یا فروش", "Create a buy or sell listing", "Kauf- oder Verkaufsanzeige erstellen"], ["ارسال و بررسی پیشنهاد", "Submit and review offers", "Angebote abgeben und prüfen"], ["تأیید توافق", "Confirm agreement", "Vereinbarung bestätigen"], ["ارتباط خصوصی با مدیریت", "Contact management privately", "Verwaltung privat kontaktieren"], ["احراز هویت طرفین", "Verify both parties", "Identität beider Parteien prüfen"], ["پرداخت و انتقال طبق هماهنگی قانونی", "Payment and transfer subject to lawful arrangements", "Zahlung und Transfer gemäß rechtlich zulässiger Abwicklung"], ["تأیید وصول و تسویه", "Confirm receipt and settlement", "Eingang und Abrechnung bestätigen"]]}, {"id": "rules", "icon": "⚖️", "t": ["قوانین و مقررات", "Terms and rules", "Regeln und Bedingungen"], "content": [["پیش‌نویس در دست بررسی حقوقی؛ هنوز مقررات نهایی منتشر نشده‌اند.", "Draft under legal review; final terms have not been published.", "Entwurf in rechtlicher Prüfung; endgültige Bedingungen sind noch nicht veröffentlicht."], ["ماهیت فعالیت، احراز هویت، ثبت آگهی، توافق و انصراف، پرداخت ریالی، تحویل ارز، کارمزد، تخلفات، حل اختلاف و حریم خصوصی", "Scope, identity verification, listings, agreements and cancellation, rial payments, currency delivery, fees, violations, disputes and privacy", "Tätigkeitsbereich, Identitätsprüfung, Anzeigen, Vereinbarungen und Rücktritt, Rial-Zahlungen, Devisentransfer, Gebühren, Verstöße, Streitfälle und Datenschutz"]]}, {"id": "academy", "icon": "🎓", "t": ["مرکز آموزش", "ICA Academy", "ICA Academy"], "content": [["ربات رسمی را باز کنید و Start را بزنید.", "Open the official bot and press Start.", "Öffnen Sie den offiziellen Bot und drücken Sie Start."], ["برای ثبت آگهی یا ارسال پیشنهاد، گزینه مربوط را در منوی ربات انتخاب کنید.", "Select the relevant menu option to create a listing or submit an offer.", "Wählen Sie den passenden Menüpunkt für Anzeigen oder Angebote."], ["آموزش‌های تصویری واقعی پس از تهیه تصاویر ربات منتشر می‌شوند.", "Illustrated tutorials will follow when actual bot screenshots are available.", "Bildanleitungen folgen, sobald echte Bot-Screenshots vorliegen."]]}, {"id": "security", "icon": "🛡️", "t": ["مرکز امنیت", "ICA Security", "ICA Sicherheit"], "content": [["رمز و کد تأیید تلگرام را در اختیار هیچ‌کس قرار ندهید.", "Never share Telegram passwords or verification codes.", "Geben Sie niemals Telegram-Passwörter oder Bestätigungscodes weiter."], ["رسید بانکی به تنهایی اثبات وصول وجه نیست.", "A bank receipt alone does not prove receipt of funds.", "Ein Bankbeleg allein beweist keinen Zahlungseingang."], ["از حساب‌های رسمی استفاده کنید و اطلاعات هویتی را در گروه عمومی منتشر نکنید.", "Use official accounts and never post identity documents in public groups.", "Nutzen Sie offizielle Konten und veröffentlichen Sie keine Ausweisdokumente in Gruppen."], ["پیش از پرداخت، شرایط و مجاز بودن معامله را بررسی کنید.", "Check the terms and legality before paying.", "Prüfen Sie vor der Zahlung die Bedingungen und Rechtmäßigkeit."]]}, {"id": "community", "icon": "💬", "t": ["تجربیات کاربران", "ICA Community", "ICA Community"], "content": [["گروه تبادل نظر، تجربیات، انتقادات و پیشنهادها", "Discussion, experiences, criticism and suggestions", "Diskussion, Erfahrungen, Kritik und Vorschläge", "https://t.me/+9oVBzHkz1MM5MWU8"]]}, {"id": "support", "icon": "🎧", "t": ["پشتیبانی شبانه‌روزی", "24/7 support", "24/7 Support"], "content": [["ارتباط مستقیم با مدیریت؛ پیگیری حواله، شکایت و گزارش تخلف", "Contact management for transaction inquiries, complaints and reports", "Verwaltung für Transaktionsanfragen, Beschwerden und Meldungen kontaktieren", "https://t.me/IranChangeAdmin"]]}, {"id": "news", "icon": "📢", "t": ["اخبار و اطلاعیه‌ها", "Announcements", "Mitteilungen"], "content": [["اطلاعیه‌های جدید پس از تأیید مدیریت در این بخش منتشر می‌شوند.", "New announcements will appear here after approval.", "Neue Mitteilungen erscheinen hier nach Freigabe."]]}, {"id": "faq", "icon": "❓", "t": ["سؤالات متداول", "FAQ", "FAQ"], "content": [["ثبت آگهی رایگان است.", "Creating listings is free.", "Anzeigen sind kostenlos."], ["کارمزد هر طرف جداگانه محاسبه می‌شود.", "Fees are calculated separately for each party.", "Gebühren werden für jede Partei separat berechnet."], ["برای یورو و دلار از کانال اختصاصی و برای سایر ارزها از گلوبال استفاده کنید.", "Use dedicated EUR and USD channels, and Global for other currencies.", "Nutzen Sie die EUR- und USD-Kanäle sowie Global für andere Währungen."]]}];
 const tr=(a)=>a[lang];let lang=0;try{let x=Number(localStorage.getItem('ica-lang'));if([0,1,2].includes(x))lang=x}catch(e){};
@@ -397,4 +443,27 @@ function icaHome(){const p=el('div','','ica-home');const hero=el('section','','i
 function icaChrome(){document.getElementById('ica-brand-sub').textContent=tr(['ایران چنج','Official website','Offizielle Website']);const menu=document.getElementById('menu');menu.setAttribute('aria-label',tr(['منوی سایت','Site menu','Website-Menü']));const current=pages.some(p=>p.id===location.hash.slice(1))?location.hash:'#home';nav.querySelectorAll('a').forEach(a=>{if(a.getAttribute('href')===current)a.setAttribute('aria-current','page')});const f=document.getElementById('ica-footer-links');f.replaceChildren(link(tr(['قوانین','Terms','Bedingungen']),'#rules'),link(tr(['مرکز امنیت','Security','Sicherheit']),'#security'),link(tr(['پشتیبانی','Support','Support']),'#support'),link(tr(['وب‌سایت رسمی','Official website','Offizielle Website']),'#home'))}
 function icaFeePage(){const p=el('div','','ica-fees');p.append(link('‹ '+tr(home),'#home','back'));const h=el('div','','ica-fee-hero'),i=icaIcon('fees');i.className='ica-service-icon';h.append(el('div','ICA CALCULATOR','rules-kicker'),i,el('h1',tr(pages.find(x=>x.id==='fees').t)),el('p',tr(['کارمزد هر طرف و مجموع آن را بر اساس مبلغ و نوع ارز محاسبه کنید.','Calculate each party’s fee and the total by amount and currency.','Berechnen Sie die Gebühren je Partei und insgesamt nach Betrag und Währung.'])));p.append(h);main.append(p);calculator();const panel=main.querySelector('.panel');p.append(panel);const rate=el('div','','ica-fee-rate');rate.setAttribute('aria-live','polite');panel.insertBefore(rate,panel.querySelector('p'));const inp=panel.querySelector('input');function showRate(){const n=Number(inp.value);rate.textContent=tr(['تعرفه اعمال‌شده: ','Applied tariff: ','Angewandter Tarif: '])+tr(!(n>0&&Number.isFinite(n))?['مبلغ معتبر وارد کنید','Enter a valid amount','Gültigen Betrag eingeben']:n<200?['۱ واحد برای هر طرف','1 unit per party','1 Einheit je Partei']:n<=600?['۱٫۵ واحد برای هر طرف','1.5 units per party','1,5 Einheiten je Partei']:['۰٫۲۵ درصد برای هر طرف','0.25% per party','0,25 % je Partei'])}inp.addEventListener('input',showRate);showRate();const nav=el('div','','ica-home-actions');nav.append(icaAction(tr(['قوانین و تعرفه‌ها','Terms and tariffs','Regeln und Gebühren']),'#rules','rules'),icaAction(tr(['راهنمای معاملات','Trading guide','Handelsleitfaden']),'#trade','trade'));p.append(nav)}
 
-render();</script></body></html>
+render();
+/* ICA v19: one-time entrance per visible card, optional enhancement only.
+   All content remains visible and usable even without IntersectionObserver. */
+(function ica19Motion(){
+  if(!('IntersectionObserver' in window)||!('MutationObserver' in window)||!window.matchMedia||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const root=document.getElementById('main');if(!root)return;
+  const selector='.ica-home .ica-home-heading,.ica-home .ica-start-card,.ica-home .market-card,.ica-home .ica-service,.ica-home .ica-home-callout,.market-page .market-card';
+  const seen=new WeakSet();
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(entry.isIntersecting){observer.unobserve(entry.target);entry.target.classList.add('ica19-inview');}
+    }
+  },{threshold:.12});
+  function bind(){
+    observer.disconnect();
+    root.querySelectorAll(selector).forEach(node=>{
+      if(!seen.has(node)){seen.add(node);observer.observe(node);}
+      else if(!node.classList.contains('ica19-inview'))observer.observe(node);
+    });
+  }
+  bind();
+  new MutationObserver(bind).observe(root,{childList:true});
+})();
+</script></body></html>
